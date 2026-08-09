@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b72f82">
 <title>Luxury Price Compare</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-v8.css?v=8">
 </head>
 <body>
 <main>
 <header>
-  <div class="eyebrow">LUXURY SHOPPING TOOL</div>
+  <div class="eyebrow">LUXURY SHOPPING TOOL · V8</div>
   <h1>Luxury Price Compare</h1>
   <p>香港・英國・西班牙・法國・日本｜官方價格＋退稅後真正實付價</p>
 </header>
@@ -78,14 +78,11 @@
 </section>
 
 <section class="card">
-  <div class="title-row"><h2>Wishlist</h2><button id="clearBtn" class="small ghost">清除</button></div>
-  <button id="saveBtn" class="secondary">儲存今次比較</button>
+  <div class="title-row"><h2>Wishlist｜已儲存商品</h2><button id="clearBtn" class="small ghost">清除</button></div>
+  <button id="saveBtn" class="secondary">儲存完整價格資料</button><div id="wishlistNotice" class="note">V8 Wishlist 會儲存 HK / UK / EU / JP 官方價及退稅設定，而唔係只儲存當時最平結果。</div>
   <div id="wishlist" class="wishlist"></div>
 </section>
-<footer>
-價格比較只作購物預算參考；可輸入官網或門市官方標價。實際信用卡匯率、Global Blue refund 及商戶政策可能不同。<br>
-<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by ExchangeRate-API</a>
-</footer>
+<footer>價格比較只作購物預算參考；可輸入官網或門市官方標價。實際信用卡匯率、Global Blue refund 及商戶政策可能不同。<br>匯率資料來源：公開 exchange-rate dataset / jsDelivr CDN。</footer>
 </main>
-<script src="app.js"></script>
+<script src="app-v8.js?v=8"></script>
 </body></html>
