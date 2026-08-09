@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b72f82">
-<title>Luxury Price Compare</title>
-<link rel="stylesheet" href="style-v9.css?v=9">
+<title>Dorothy's Luxury Price Guide</title>
+<link rel="stylesheet" href="style-v10.css?v=10">
 </head>
 <body>
 <main>
 <header>
-  <div class="eyebrow">LUXURY SHOPPING TOOL · V9</div>
-  <h1>Luxury Price Compare</h1>
-  <p>以香港為比較基準｜官方價格＋預計退稅後實付價</p>
+  <div class="eyebrow">DOROTHY'S LUXURY SHOPPING TOOL · V10</div>
+  <h1>Dorothy’s Luxury Price Guide</h1>
+  <p>香港基準｜全球奢侈品價格・退稅・匯率比較</p>
+  <div class="disclaimer">ⓘ 所有計算只供參考｜實際退稅、信用卡手續費及結算匯率或有差異，數值可自行調整。</div>
 </header>
-<section class="card"><h2>商品</h2><div class="grid two"><div><label>品牌</label><input id="brand" placeholder="Dior / LV / CHANEL"></div><div><label>商品名稱</label><input id="item" placeholder="例如 Gala Pumps"></div></div></section>
+<section class="card"><div class="title-row"><h2>商品</h2><button id="newItemBtn" class="small">＋ 新商品</button></div><div class="grid two"><div><label>品牌</label><input id="brand" placeholder="Dior / LV / CHANEL"></div><div><label>商品名稱</label><input id="item" placeholder="例如 Gala Pumps"></div></div></section>
 <section class="card"><h2>比較地區</h2><div class="region-grid" id="regionSelector"></div><div class="note">香港固定為比較基準。僅顯示已選地區。</div></section>
 <section class="card"><div class="title-row"><h2>匯率 → HKD</h2><button id="fxBtn" class="small">更新匯率</button></div><div class="grid three" id="fxGrid"></div><div id="fxStatus" class="note">開啟網站後會嘗試更新最新可用參考匯率；亦可手動修改。</div></section>
 <section class="card"><h2>官方價格（退稅前）</h2><div class="note">可輸入官方網站或門市所示的官方標價。</div><div class="grid two price-grid" id="priceGrid"></div>
-<details><summary>稅務 / 退稅設定</summary><div class="note tax-intro">以下為信用卡退稅預計到手 %，只供價格比較參考。輸入框已預設「奢侈品建議平均 %」。實際退稅率會因消費金額、商戶、退稅公司及手續費而有所不同，請按實際情況自行修改。</div><div class="grid two settings" id="taxSettings"></div></details>
+<details><summary>稅務 / 退稅設定</summary><div class="note tax-intro">以下為信用卡退稅預計到手 %。輸入框已預設「奢侈品建議平均 %」。退稅率因消費金額、商戶及退稅機構而異，請按實際情況調整。</div><div class="grid two settings" id="taxSettings"></div></details>
 <button id="calcBtn" class="primary">計算比較</button></section>
-<section class="card result-card"><h2>比較結果</h2><div class="kpis"><div><span>最平地區</span><b id="bestPlace">—</b></div><div><span>最平實付</span><b id="bestPrice">—</b></div><div><span>比香港節省</span><b id="saving">—</b></div></div><div class="table-wrap"><table><thead><tr><th>地區</th><th>官方價</th><th>官方價→HKD</th><th>退稅後</th><th>實付HKD</th><th>vs HK</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section class="card result-card"><div class="result-watermark" aria-hidden="true">DOROTHY’S LUXURY PRICE GUIDE</div><div class="result-content"><h2>比較結果</h2><div class="kpis"><div><span>最平地區</span><b id="bestPlace">—</b></div><div><span>最平實付</span><b id="bestPrice">—</b></div><div><span>比香港節省</span><b id="saving">—</b></div></div><div class="table-wrap"><table><thead><tr><th>地區</th><th>官方價</th><th>官方價→HKD</th><th>退稅後</th><th>實付HKD</th><th>vs HK</th></tr></thead><tbody id="results"></tbody></table></div></div></section>
 <section class="card"><div class="title-row"><h2>Wishlist｜已儲存商品</h2><button id="clearBtn" class="small ghost">清除</button></div><button id="saveBtn" class="secondary">儲存完整價格資料</button><div id="wishlistNotice" class="note">Wishlist 會儲存商品、比較地區、各地官方價格及退稅設定；重新載入後可更新匯率再計算。</div><div id="wishlist" class="wishlist"></div></section>
-<footer>價格比較只作購物預算參考。實際信用卡匯率、退稅金額及商戶政策可能不同。<br>匯率資料來源：公開 exchange-rate dataset / jsDelivr CDN。</footer>
-</main><script src="app-v9.js?v=9"></script></body></html>
+<footer><b>Curated &amp; calculated by Dorothy Law</b><br>© 2026 Dorothy Law · All rights reserved.<br>價格比較只作購物預算參考。實際退稅、信用卡手續費、結算匯率及商戶政策可能不同。<br>匯率資料來源：公開 exchange-rate dataset / jsDelivr CDN。</footer>
+</main><script src="app-v10.js?v=10"></script></body></html>
