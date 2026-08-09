@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b72f82">
+<title>Luxury Price Compare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">LUXURY SHOPPING TOOL</div>
+  <h1>Luxury Price Compare</h1>
+  <p>香港・英國・西班牙・法國・日本｜官網價＋退稅後真正實付價</p>
+</header>
+
+<section class="card">
+  <h2>商品</h2>
+  <div class="grid two">
+    <div><label>品牌</label><input id="brand" placeholder="Dior / LV / CHANEL"></div>
+    <div><label>商品名稱</label><input id="item" placeholder="例如 Gala Pumps"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="title-row"><h2>匯率 → HKD</h2><button id="fxBtn" class="small">更新匯率</button></div>
+  <div class="grid three">
+    <div><label>GBP/HKD</label><input id="gbp" type="number" step=".0001" value="10.58"></div>
+    <div><label>EUR/HKD</label><input id="eur" type="number" step=".0001" value="9.07"></div>
+    <div><label>JPY/HKD</label><input id="jpy" type="number" step=".000001" value=".0497"></div>
+  </div>
+  <div id="fxStatus" class="note">開啟網站後會嘗試更新最新可用參考匯率；亦可手動修改。</div>
+</section>
+
+<section class="card">
+  <h2>官網價格</h2>
+  <div class="grid two">
+    <div><label>🇭🇰 香港 HKD</label><input id="hk" type="number" placeholder="22000"></div>
+    <div><label>🇬🇧 英國 GBP</label><input id="uk" type="number" placeholder="1950"></div>
+    <div><label>🇪🇸 🇫🇷 歐洲 EUR</label><input id="eu" type="number" placeholder="2200"></div>
+    <div><label>🇯🇵 日本 JPY</label><input id="jp" type="number" placeholder="400000"></div>
+  </div>
+
+  <details>
+    <summary>稅務 / 退稅設定</summary>
+    <div class="grid two settings">
+      <div><label>英國模式</label>
+        <select id="ukMode">
+          <option value="local">英國本土買（不退 VAT）</option>
+          <option value="export">直送香港（扣 20% VAT）</option>
+        </select>
+      </div>
+      <div><label>🇪🇸 Spain Global Blue 實退 %</label><input id="esRefund" type="number" step=".1" value="14.5"></div>
+      <div><label>🇫🇷 France Global Blue 實退 %</label><input id="frRefund" type="number" step=".1" value="12"></div>
+      <div><label>🇯🇵 日本額外手續費 %</label><input id="jpFee" type="number" step=".01" value="0"></div>
+    </div>
+    <div class="note">France 自動沿用 Spain 同一 EUR 官網價，只改退稅率。日本以含 10% 消費稅售價 ÷ 1.1 計算 tax-free。</div>
+  </details>
+
+  <button id="calcBtn" class="primary">計算比較</button>
+</section>
+
+<section class="card result-card">
+  <h2>比較結果</h2>
+  <div class="kpis">
+    <div><span>最平地方</span><b id="bestPlace">—</b></div>
+    <div><span>最平實付</span><b id="bestPrice">—</b></div>
+    <div><span>比香港慳</span><b id="saving">—</b></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>地區</th><th>官網價</th><th>官網價→HKD</th><th>退稅後</th><th>實付HKD</th><th>vs HK</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="title-row"><h2>Wishlist</h2><button id="clearBtn" class="small ghost">清除</button></div>
+  <button id="saveBtn" class="secondary">儲存今次比較</button>
+  <div id="wishlist" class="wishlist"></div>
+</section>
+<footer>價格比較只作購物預算參考；實際信用卡匯率、Global Blue refund 及商戶政策可能不同。</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
