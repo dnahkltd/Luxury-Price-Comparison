@@ -23,3 +23,5 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 7px;
 .load-item{background:#f2e3ec;color:var(--deep)}
 .delete-item{background:#f7f3f6;color:var(--muted)}
 @media(max-width:650px){.wishlist-actions{grid-template-columns:1fr}}
+
+footer a{color:var(--muted);text-decoration:underline}

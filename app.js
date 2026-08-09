@@ -48,7 +48,7 @@ function calculate(){
 }
 
 async function fetchFX(url, parser){
-  const r=await fetch(url,{cache:"no-store"});
+  const r=await fetch(url,{cache:"no-store",mode:"cors"});
   if(!r.ok) throw new Error("HTTP "+r.status);
   return parser(await r.json());
 }
@@ -56,24 +56,43 @@ async function updateFX(){
   $("fxStatus").textContent="正在更新匯率…";
   try{
     let rates;
+
+    // Primary: ExchangeRate-API open endpoint (no key required).
     try{
-      rates=await fetchFX("https://api.frankfurter.app/latest?from=HKD&to=GBP,EUR,JPY",d=>({
-        gbp:1/d.rates.GBP, eur:1/d.rates.EUR, jpy:1/d.rates.JPY, date:d.date||"最新"
-      }));
-    }catch(e){
-      rates=await fetchFX("https://api.frankfurter.dev/v1/latest?base=HKD&symbols=GBP,EUR,JPY",d=>({
-        gbp:1/d.rates.GBP, eur:1/d.rates.EUR, jpy:1/d.rates.JPY, date:d.date||"最新"
-      }));
+      rates=await fetchFX("https://open.er-api.com/v6/latest/HKD",d=>{
+        if(d.result!=="success" || !d.rates) throw new Error("bad response");
+        return {
+          gbp:1/d.rates.GBP,
+          eur:1/d.rates.EUR,
+          jpy:1/d.rates.JPY,
+          date:d.time_last_update_utc ? new Date(d.time_last_update_utc).toLocaleDateString("zh-HK") : "最新"
+        };
+      });
+    }catch(primaryError){
+      // Fallback 1: Frankfurter v1
+      try{
+        rates=await fetchFX("https://api.frankfurter.dev/v1/latest?base=HKD&symbols=GBP,EUR,JPY",d=>({
+          gbp:1/d.rates.GBP, eur:1/d.rates.EUR, jpy:1/d.rates.JPY, date:d.date||"最新"
+        }));
+      }catch(secondError){
+        // Fallback 2: legacy Frankfurter endpoint
+        rates=await fetchFX("https://api.frankfurter.app/latest?from=HKD&to=GBP,EUR,JPY",d=>({
+          gbp:1/d.rates.GBP, eur:1/d.rates.EUR, jpy:1/d.rates.JPY, date:d.date||"最新"
+        }));
+      }
     }
+
     if(![rates.gbp,rates.eur,rates.jpy].every(Number.isFinite)) throw new Error("bad rates");
+
     $("gbp").value=rates.gbp.toFixed(4);
     $("eur").value=rates.eur.toFixed(4);
     $("jpy").value=rates.jpy.toFixed(6);
     saveSettings();
-    $("fxStatus").textContent="已更新匯率｜參考日期："+rates.date;
+    $("fxStatus").textContent="匯率已更新｜參考日期："+rates.date;
     calculate();
     return true;
   }catch(e){
+    console.error("FX update failed:",e);
     $("fxStatus").textContent="未能自動更新；已保留現有匯率，可手動修改及正常計算。";
     return false;
   }
